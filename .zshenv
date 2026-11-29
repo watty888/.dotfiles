@@ -16,3 +16,8 @@ export ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
 if [[ $OSTYPE == linux* ]]; then
   export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$UID}/ssh-agent.socket"
 fi
+
+# Make the npm package sharp use its own bundled libvips. Arch's libvips
+# (a dependency of appstream) is newer, so sharp tries to compile itself against
+# it, and `npm install` fails with "Please add node-addon-api to your dependencies".
+export SHARP_IGNORE_GLOBAL_LIBVIPS=1
