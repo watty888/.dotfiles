@@ -143,6 +143,7 @@ xdg-desktop-portal-wlr
 xdg-user-dirs
 xorg-xwayland
 yazi
+yt-dlp
 zoxide
 zram-generator
 zsh
