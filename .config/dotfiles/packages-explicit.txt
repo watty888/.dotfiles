@@ -1,4 +1,5 @@
 7zip
+actual-server
 adwaita-icon-theme
 alsa-utils
 antigravity
