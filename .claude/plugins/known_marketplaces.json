@@ -5,6 +5,14 @@
       "repo": "anthropics/claude-plugins-official"
     },
     "installLocation": "/home/watty/.claude/plugins/marketplaces/claude-plugins-official",
-    "lastUpdated": "2026-11-02T16:11:21.587Z"
+    "lastUpdated": "2026-12-22T14:23:19.702Z"
+  },
+  "chrome-devtools-plugins": {
+    "source": {
+      "source": "github",
+      "repo": "ChromeDevTools/chrome-devtools-mcp"
+    },
+    "installLocation": "/home/watty/.claude/plugins/marketplaces/chrome-devtools-plugins",
+    "lastUpdated": "2026-12-13T13:50:55.995Z"
   }
 }
