@@ -45,6 +45,9 @@ return {
       n = {
         -- second key is the lefthand side of the map
 
+        -- LSP hover: type and docs of the symbol under the cursor
+        ["<Leader>k"] = { function() vim.lsp.buf.hover() end, desc = "Hover (type / docs)" },
+
         -- navigate buffer tabs
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
