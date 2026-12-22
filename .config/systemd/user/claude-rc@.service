@@ -1,7 +1,8 @@
 [Unit]
 # One Remote Control server per repo, so each repo shows up as its own
 # environment in the Claude mobile app / claude.ai/code. Instance name is the
-# directory under ~/Projects: claude-rc@voxwerk-business, @voicebots, @voxwerk-site.
+# directory under ~/Projects: claude-rc@voxwerk-business, @voicebots, @voxwerk-site,
+# @bunyatov-dev.
 Description=Claude Code Remote Control server for ~/Projects/%i
 After=network-online.target ssh-agent.socket
 Wants=network-online.target
