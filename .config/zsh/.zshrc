@@ -90,7 +90,15 @@ alias hu='hetzner-unlock'
 pass-unlock() {
   local grip=613E4706D6FB75C2EDAB29BA4B0C27D984D62C58 pw
   local probe=$(find ~/.password-store -name '*.gpg' -print -quit)
-  read -rs "pw?pass passphrase: " && print
+  # stty instead of `read -s`: zsh 5.9.3 leaves echo on with -s, so the
+  # passphrase shows. The always block restores echo even after Ctrl+C.
+  {
+    stty -echo
+    read -r "pw?pass passphrase: "
+  } always {
+    stty echo
+  }
+  print
   # Arch installs it under /usr/lib/gnupg, Homebrew under $(brew --prefix)/libexec.
   local preset=/usr/lib/gnupg/gpg-preset-passphrase
   [[ -x $preset ]] || preset=${HOMEBREW_PREFIX:-/opt/homebrew}/libexec/gpg-preset-passphrase
