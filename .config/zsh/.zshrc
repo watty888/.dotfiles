@@ -145,6 +145,9 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
+# Bend (installed by bend-lang.com/install.sh, which doesn't touch PATH itself)
+[ -d "$HOME/.bend/bin" ] && export PATH="$HOME/.bend/bin:$PATH"
+
 # Jenv (Java version manager) - lazy-loaded on first use.
 # jenv installs into ~/.jenv/bin, which is not on PATH by default — without
 # this line the lazy-loader below can never find the binary it shells out to.
@@ -183,3 +186,11 @@ _p10k_follow_theme() {
   source ~/.config/zsh/.p10k.zsh && (( $+functions[p10k] )) && p10k reload
 }
 precmd_functions=(_p10k_follow_theme $precmd_functions)
+
+# pnpm
+export PNPM_HOME='/home/watty/.local/share/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
