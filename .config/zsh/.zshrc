@@ -188,7 +188,12 @@ _p10k_follow_theme() {
 precmd_functions=(_p10k_follow_theme $precmd_functions)
 
 # pnpm
-export PNPM_HOME='/home/watty/.local/share/pnpm'
+# pnpm's default location differs between macOS and Linux.
+if [[ $OSTYPE == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+else
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+fi
 case ":$PATH:" in
   ":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
