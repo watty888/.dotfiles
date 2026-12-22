@@ -325,11 +325,11 @@ exec_always sh -c 'pkill kanshi; kanshi'
 #
 # That no longer applies: switching is a sway bindsym now, so sway arbitrates.
 # Binding $mod+space here would simply replace focus mode_toggle instead of
-# double-firing — worth remembering if the Alt+Shift chord issue below bites.
+# double-firing.
 #
-# THE COST OF ALT+SHIFT: this matches on a modifier pair, so any Alt+Shift+key
-# chord switches layout on the way to its real binding. Alt+Shift+Tab is the
-# one you will notice.
+# WHY --release: the switch happens when Alt+Shift is let go, not when it goes
+# down. Pressing another key in between cancels it, so Alt+Shift+Tab and other
+# Alt+Shift+key chords no longer switch layout on the way to their real action.
 #
 # Alt+Shift, switching every keyboard at once (see the input block above).
 # Both orders are bound because the binding matches on whichever of the two
@@ -346,8 +346,8 @@ exec_always sh -c 'pkill kanshi; kanshi'
 # Note there is no on-screen layout indicator while locked (swaylock has none),
 # so switching is blind. Knowing it always starts at us is what makes it
 # countable: one Alt+Shift for de, two for ru.
-bindsym --no-repeat --locked Mod1+Shift_L input type:keyboard xkb_switch_layout next
-bindsym --no-repeat --locked Shift+Alt_L  input type:keyboard xkb_switch_layout next
+bindsym --release --no-repeat --locked Mod1+Shift_L input type:keyboard xkb_switch_layout next
+bindsym --release --no-repeat --locked Shift+Alt_L  input type:keyboard xkb_switch_layout next
 
 # Wallpaper slideshow: cycles ~/Pictures/Wallpapers once a day, plus its mocha/ or
 # latte/ subfolder to match the theme (see the script's header). Tune it
