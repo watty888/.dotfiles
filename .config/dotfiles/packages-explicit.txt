@@ -41,6 +41,7 @@ grim
 grub
 gtypist
 gvfs
+herdr-bin
 himalaya
 htop
 informant

@@ -5,6 +5,7 @@ appimagelauncher
 argagg
 brave-bin
 gtypist
+herdr-bin
 ngrok
 nvidia-580xx-dkms
 nvidia-580xx-utils
