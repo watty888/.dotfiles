@@ -94,6 +94,18 @@ rather than assuming a `go/`, `java/`, or similar subdirectory already exists.
   (ASMedia 174c:235c, UAS, 5 Gb/s). The bridge does not advertise LBPME, so TRIM is
   off by default; `/etc/udev/rules.d/10-usb-trim.rules` forces `provisioning_mode=unmap`
   and `fstrim.timer` handles the weekly trim. Don't remove that rule casually.
+- **Root is encrypted** (LUKS2, since 2026-12-30): the root partition holds the LUKS
+  container, and ext4 is on `/dev/mapper/root`. `/boot` is a separate, unencrypted ESP.
+  - The passphrase is asked for in the initramfs, so `sd-encrypt` must stay in `HOOKS=`
+    in `/etc/mkinitcpio.conf`, between `block` and `filesystems`.
+  - TRIM through LUKS needs three things: `rd.luks.options=discard` on the kernel command
+    line, the udev rules file in `FILES=` in `/etc/mkinitcpio.conf`, and that file's second
+    rule, on the block device. The kernel resets `provisioning_mode` while attaching the
+    disk, and dm-crypt copies the discard limits only when it unlocks. Run
+    `sudo mkinitcpio -P` after editing the rules. Check with `lsblk -D`: `root` must not
+    show `0B`.
+  - A LUKS header backup is kept off the machine. Make a new one after changing or adding
+    a passphrase (`cryptsetup luksHeaderBackup`).
 - `/dev/nvme0n1` → Windows (Ableton, games). Do not repartition.
 - `/dev/sda` → 1 TB Seagate ST1000LM049 (spinning), unmounted, not in fstab.
 - `/dev/sdc` → 1 TB external, NTFS + ext4, unmounted.
@@ -115,7 +127,10 @@ rather than assuming a `go/`, `java/`, or similar subdirectory already exists.
   installed; the static entry keeps the menu to one clean Windows item instead of also
   surfacing the recovery partition. If Windows is reinstalled, re-check that UUID with
   `lsblk -o NAME,FSTYPE,UUID /dev/nvme0n1` and update the `search` line.
-- After editing anything in `/etc/grub.d/`, regenerate and validate:
+- `GRUB_CMDLINE_LINUX` in `/etc/default/grub` holds the unlock settings (`rd.luks.name=…`,
+  `rd.luks.options=discard`, and `rootflags=x-systemd.device-timeout=0`, so boot doesn't
+  give up while waiting for the passphrase). Without `rd.luks.name` the system won't boot.
+- After editing `/etc/default/grub` or anything in `/etc/grub.d/`, regenerate and validate:
   `sudo grub-mkconfig -o /boot/grub/grub.cfg && grub-script-check /boot/grub/grub.cfg`
 - **Clocks**: Arch keeps the RTC in UTC (`/etc/adjtime`). Windows was configured to
   match via `RealTimeIsUniversal=1` (DWORD) under
@@ -247,8 +262,9 @@ boot-time module option, not the live domain; that is not a fault.
   watty`); the `10-` prefix makes it win over `99-archlinux.conf`, since sshd takes the
   first value it reads. The phone's key is in `~/.ssh/authorized_keys`. sshd listens on
   all interfaces on purpose — binding to the Tailscale IP fails if sshd starts before
-  `tailscaled` — and ufw does the restricting. Works before login, so after a reboot
-  SSH in from the phone to unlock agents.
+  `tailscaled` — and ufw does the restricting. Works before login, but only once
+  the disk is unlocked: after a reboot, someone must type the LUKS passphrase at the laptop
+  before SSH is reachable. Then SSH in from the phone to unlock agents.
 - Lid close suspends, and nothing reaches a suspended laptop.
 - `default deny incoming` also blocks inbound mDNS, so Chromecast discovery in the
   browser won't work until you add:
