@@ -130,6 +130,10 @@ rather than assuming a `go/`, `java/`, or similar subdirectory already exists.
 - `GRUB_CMDLINE_LINUX` in `/etc/default/grub` holds the unlock settings (`rd.luks.name=…`,
   `rd.luks.options=discard`, and `rootflags=x-systemd.device-timeout=0`, so boot doesn't
   give up while waiting for the passphrase). Without `rd.luks.name` the system won't boot.
+- `GRUB_DISABLE_BOOTNEXT=true` in `/etc/default/grub` is deliberate. Since GRUB 2.16,
+  `/etc/grub.d/31_efi_bootnext` adds an "(EFI BootNext)" menu entry for each firmware boot
+  option (duplicate Windows, generic USB/disk, stale sticks). They're harmless but clutter
+  the menu; the setting turns them off and survives GRUB updates.
 - After editing `/etc/default/grub` or anything in `/etc/grub.d/`, regenerate and validate:
   `sudo grub-mkconfig -o /boot/grub/grub.cfg && grub-script-check /boot/grub/grub.cfg`
 - **Clocks**: Arch keeps the RTC in UTC (`/etc/adjtime`). Windows was configured to
