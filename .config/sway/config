@@ -383,6 +383,9 @@ for_window [app_id="^(blueman-applet|nm-applet)$"] floating enable, move positio
 # a kitty with --class sysmon-popup. Sized in ppt so it fits both the laptop panel
 # and the external monitor.
 for_window [app_id="^sysmon-popup$"] floating enable, resize set width 75 ppt height 80 ppt, move position center, focus
+# File picker (upload/save dialogs from Brave etc.). It remembers its last size,
+# which can be taller than the screen and hide its buttons behind waybar.
+for_window [app_id="^xdg-desktop-portal-gtk$"] floating enable, resize set 1000 700, move position center, focus
 
 include /etc/sway/config.d/*
 include ~/.config/sway/config.d/*.conf
