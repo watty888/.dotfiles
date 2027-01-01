@@ -1,0 +1,8 @@
+[Unit]
+Description=Trim old packages and sources from paru's AUR cache
+Documentation=file:%h/.config/dotfiles/clean-aur-cache.sh
+OnFailure=notify-failure@%n.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/dotfiles/clean-aur-cache.sh

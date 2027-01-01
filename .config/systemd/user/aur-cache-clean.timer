@@ -1,0 +1,11 @@
+[Unit]
+Description=Monthly AUR cache cleanup
+
+[Timer]
+OnCalendar=monthly
+# Run at the next login if the laptop was off or asleep.
+Persistent=true
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target
